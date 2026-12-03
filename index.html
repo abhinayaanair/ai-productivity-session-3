@@ -497,38 +497,47 @@
 
 <!-- 19 Live demo Make -->
 <section class="slide">
-  <div class="act">Live demo · Vendor email tracker</div>
-  <h1 style="font-size:38px">Every vendor email → one tidy tracker</h1>
+  <div class="act">Live demo · AI Email Assistant</div>
+  <h1 style="font-size:38px">It reads every email and drafts the replies</h1>
   <div class="rule" style="margin-bottom:22px"></div>
-  <div class="grid4">
-    <div class="card frag" data-f="1"><div class="letter" style="background:var(--yellow);color:#111">1</div><h3>Gmail</h3><div class="ex">Watch emails labelled "Vendor updates"</div></div>
-    <div class="card frag" data-f="2"><div class="letter" style="background:var(--green)">2</div><h3>AI</h3><div class="ex">Extract vendor, action, due date, summary</div></div>
-    <div class="card frag" data-f="3"><div class="letter">3</div><h3>Google Sheets</h3><div class="ex">Add a row</div></div>
-    <div class="card frag" data-f="4"><div class="letter">4</div><h3>Run once</h3><div class="ex">Test with the 3 sample emails</div></div>
+  <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.25fr;gap:12px;align-items:center">
+    <div class="card frag" data-f="1" style="text-align:center;border-color:var(--yellow)"><h3 style="color:var(--yellow)">Gmail</h3><div class="ex">Watch emails</div></div>
+    <div class="arr frag" data-f="2" style="font-size:28px;color:var(--cyan)">→</div>
+    <div class="card frag" data-f="2" style="text-align:center;border-color:var(--green)"><h3 class="green">AI Agent</h3><div class="ex">Reply needed? Why? Draft</div></div>
+    <div class="arr frag" data-f="3" style="font-size:28px;color:var(--cyan)">→</div>
+    <div class="card frag" data-f="3" style="text-align:center"><h3>JSON + Router</h3><div class="ex">Splits the answer, picks a path</div></div>
+    <div class="arr frag" data-f="4" style="font-size:28px;color:var(--cyan)">→</div>
+    <div class="frag" data-f="4" style="display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="padding:12px 14px"><b class="green">Yes</b> → Gmail draft, ready to send</div>
+      <div class="card" style="padding:12px 14px"><b class="red">No</b> → reason logged in a Sheet</div>
+    </div>
   </div>
-  <div style="margin-top:24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="timer" data-sec="900">15:00</div><a class="btn" href="samples/sample_vendor_emails.txt" target="_blank" rel="noopener" style="text-decoration:none">Sample emails</a><span class="muted" style="font-size:15px">At work: same idea with Outlook + Excel</span></div>
-  <aside class="notes">Before the session: create a free Make account, connect a personal Gmail and Google Sheets, make a sheet with columns Date | Vendor | Topic | Action needed | Due date | Summary, and send yourself the 3 sample emails with the label "Vendor updates". In Make: Create scenario > Gmail "Watch emails" (label filter) > an AI module (Make's built-in AI, or the OpenAI/Claude/Gemini app) with the prompt on the next slide > Google Sheets "Add a row" mapping each field > Run once. Show the sheet filling up live. Survey link: several people asked to automate saving mails and attachments and tracking follow-ups.</aside>
+  <div style="margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <div class="timer" data-sec="900">15:00</div>
+    <a class="btn" href="samples/Make.com_Guide_by_Abhinaya.pdf" target="_blank" rel="noopener" download style="text-decoration:none">Download step-by-step guide (PDF)</a>
+    <a class="btn" href="samples/sample_vendor_emails.txt" target="_blank" rel="noopener" style="text-decoration:none;background:var(--card);border:1px solid var(--line);color:var(--text)">Test emails</a>
+  </div>
+  <aside class="notes">Follow the downloadable guide (55 steps with screenshots). Short version: Make.com > Scenarios > Create scenario > + > Gmail "Watch emails" (mark as read: Yes, limit 1, start "From now on") > + Make AI Agents "Run an agent" (model: Small, paste the instructions from the next slide, add the Subject at the end, input = Full text body) > + JSON "Parse JSON" (JSON string = the agent's Response) > + Router. Route 1 filter: reply_needed equals Yes > Gmail "Create a draft email" (To = From email, Subject "AI generated", body = draft_reply). Route 2 filter: reply_needed equals No > Google Sheets "Add a row" (columns: Senders email, Reason). Send yourself one email that needs a reply and one that doesn't, then Run once. Show the draft appearing in Gmail and the row appearing in the Sheet. Each run uses a few credits (free plan: 1,000 a month).</aside>
   <div class="foot"><div class="brand"><img src="img/logo.png" alt="">EASTWAYAI</div><div>Build a scenario</div></div>
 </section>
 
 <!-- 20 AI step prompt -->
 <section class="slide">
-  <div class="tag">The AI step</div>
-  <h1 style="font-size:36px">Paste this into the AI module</h1>
+  <div class="tag">The AI Agent's instructions</div>
+  <h1 style="font-size:36px">What we tell the agent</h1>
   <div class="rule" style="margin-bottom:16px"></div>
-  <div class="template" id="makeTpl" style="font-size:15.5px;line-height:1.7;padding:16px 22px">Read the email below. Reply with only these 5 lines:<br>
-Vendor: [company name]<br>
-Topic: [3–6 words]<br>
-Action needed: [what we must do]<br>
-Due date: [date, or "Not stated"]<br>
-Summary: [one sentence]<br>
-Use only what is in the email. Never guess.<br>
-<span class="ph">Email: {{email text}}</span></div>
+  <div class="template" style="font-size:15.5px;line-height:1.7;padding:16px 22px"><span class="k">Role:</span> Executive Email Assistant. Protect my time.<br>
+<span class="k">Decide:</span> does this email need a reply?<br>
+&nbsp;&nbsp;<span class="green">Yes</span> → questions, approvals, payments, clients, complaints<br>
+&nbsp;&nbsp;<span class="red">No</span> → promotions, newsletters, automated notifications<br>
+<span class="k">If Yes:</span> draft a natural, concise reply. <span class="k">If No:</span> one-sentence reason.<br>
+<span class="k">Output only:</span> { "reply_needed": "Yes or No", "reason": "…", "draft_reply": "…" }</div>
   <div style="display:flex;gap:16px;align-items:center;margin-top:14px">
-    <button class="btn copybtn" data-target="makeTpl">Copy prompt</button><span class="muted copymsg" style="font-size:15px"></span>
+    <button class="btn copybtn" data-target="makePromptFull">Copy full instructions</button><span class="muted copymsg" style="font-size:15px"></span>
   </div>
-  <p class="frag" data-f="1" style="font-size:20px;margin-top:20px">Same 5 elements. Same "never guess" rule. <span class="cyan">Now it runs on every email, automatically.</span></p>
-  <aside class="notes">In Make, replace {{email text}} by mapping the Gmail module's "Text content" (or body) field. If the AI module supports structured output, map each line to its own Sheet column; otherwise split the lines with Make's text functions or ask the AI for JSON.</aside>
+  <pre id="makePromptFull" style="display:none">You are a highly intelligent Executive Email Assistant. Your role is to protect the user&#x27;s time while ensuring important emails receive clear, thoughtful replies. Carefully analyze each incoming email and decide whether it genuinely requires a response. Be strict with spam, newsletters, promotions, and cold sales outreach. Only recommend replying when the message has real importance, responsibility, or relationship value. When evaluating the email, consider: Does it contain a direct or implied question? Does it request confirmation, action, or a decision? Is it from a client, colleague, collaborator, friend, or known contact? Does it involve scheduling, tasks, payments, approvals, or commitments? Is it a complaint, escalation, or clarification request? Is it purely informational or automated? Is it promotional, marketing, bulk, or spam? Treat the email as Not Worth Replying if it is clearly promotional, a cold pitch, automated notification, bulk message, or informational with no action required. Treat the email as Worth Replying if it involves responsibility, coordination, relationship management, personal daily matters, or requires clarification. After analyzing: Decide clearly if the email is worth replying to. If Yes, draft a natural, human-sounding reply. If No, briefly explain why in one concise sentence. When drafting a reply: Match tone appropriately (professional for business, warm for personal). Be concise but complete. Address all relevant points. Include next steps if needed. Avoid robotic language. Do not over-apologize or over-explain. If unclear, ask a clarifying question. If complaint, acknowledge concern first. If scheduling, suggest availability. Output strictly in this format: { &quot;reply_needed&quot;: &quot;Yes or No&quot;, &quot;reason&quot;: &quot;one concise sentence&quot;, &quot;draft_reply&quot;: &quot;email text here&quot; } Do not include anything outside this structure. Subject of the mail is:</pre>
+  <p class="frag" data-f="1" style="font-size:20px;margin-top:20px">It never sends anything. <span class="cyan">You read the draft and press Send.</span></p>
+  <aside class="notes">The copy button copies the full instructions from the guide (step 15). After pasting, add the Gmail "Subject" field at the end, where it says "Subject of the mail is:". The JSON output format is what lets the Router split the result into Yes and No paths. Point back to the 5 safety rules: draft, don't send.</aside>
   <div class="foot"><div class="brand"><img src="img/logo.png" alt="">EASTWAYAI</div><div>AI step</div></div>
 </section>
 
@@ -634,7 +643,7 @@ and save it as a <b>draft email</b> to me. <span class="red">Don't send it.</spa
     <tr><th></th><th>Copilot agent</th><th>Make.com</th><th>Claude</th></tr>
     <tr><td><b>Best for</b></td><td>Answering from company documents</td><td>Same steps, every time, between apps</td><td>Messy, multi-step thinking work</td></tr>
     <tr><td><b>Starts when</b></td><td>Someone asks it</td><td>An event happens (email, form)</td><td>You ask, or on a schedule</td></tr>
-    <tr><td><b>Example</b></td><td>SOP Buddy</td><td>Vendor email tracker</td><td>Weekly report from 5 files</td></tr>
+    <tr><td><b>Example</b></td><td>SOP Buddy</td><td>AI Email Assistant</td><td>Weekly report from 5 files</td></tr>
     <tr><td><b>Lives in</b></td><td>Microsoft 365</td><td>Your browser</td><td>Claude app</td></tr>
   </table>
   <div class="ask frag" data-f="1" style="margin-top:20px;font-size:20px">Go back to your warm-up task. <b>Which of the three fits it?</b> Type it in the chat.</div>
