@@ -1,0 +1,15 @@
+SAMPLE VENDOR EMAILS FOR THE MAKE.COM DEMO (made-up data)
+Send each one to yourself with the subject shown, and add the Gmail label "Vendor updates".
+=========================================================================================
+
+EMAIL 1
+Subject: Cable dispatch update – PO 4471
+Hi team, the 1.2 km of 33 kV cable for Section 4 is ready. Dispatch planned for 30 Nov, reaching site around 3 Dec. Please confirm the unloading crew. Regards, Arjun, Supreme Cables (sample)
+
+EMAIL 2
+Subject: Invoice reminder
+Dear Sir, our invoice INV-2208 for transformer testing is pending for 25 days. Kindly update the payment status. Thanks, Neha, PowerTest Labs (sample)
+
+EMAIL 3
+Subject: Shutdown request for Block C
+Hello, we need a 6-hour shutdown at Block C to replace two inverters. Can you suggest a date this week? Ravi, SunFix O&M Services (sample)
